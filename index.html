@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Registrasi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      text-align: left;
+      color: #555;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Registrasi</h2>
+
+    <form id="formRegistrasi">
+      <label for="namaDepan">Nama Depan:</label>
+      <input type="text" id="namaDepan" name="namaDepan" placeholder="Masukkan nama depan" required>
+
+      <label for="namaBelakang">Nama Belakang:</label>
+      <input type="text" id="namaBelakang" name="namaBelakang" placeholder="Masukkan nama belakang" required>
+
+      <button type="button" onclick="tampilkanNama()">Kirim</button>
+    </form>
+  </div>
+
+  <script>
+    function tampilkanNama() {
+      const depan = document.getElementById("namaDepan").value.trim();
+      const belakang = document.getElementById("namaBelakang").value.trim();
+
+      if (depan === "" || belakang === "") {
+        alert("Harap isi semua kolom nama!");
+        return;
+      }
+
+      console.log(`Nama Lengkap : ${depan} ${belakang}`);
+      alert(`Nama Lengkap : ${depan} ${belakang}`);
+    }
+  </script>
+</body>
+</html>

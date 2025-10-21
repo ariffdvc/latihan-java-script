@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan 2 - Form Registrasi Nilai</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eaf4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #007bff;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #333;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .output {
+      margin-top: 20px;
+      background-color: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Latihan 2</h2>
+
+    <form id="formNilai">
+      <label for="namaDepan">Nama Depan:</label>
+      <input type="text" id="namaDepan" required>
+
+      <label for="namaBelakang">Nama Belakang:</label>
+      <input type="text" id="namaBelakang" required>
+
+      <label for="nilaiAngka">Nilai Angka:</label>
+      <input type="number" id="nilaiAngka" min="0" max="100" required>
+
+      <button type="button" onclick="tampilkanHasil()">Kirim</button>
+    </form>
+
+    <div class="output" id="hasil"></div>
+  </div>
+
+  <script>
+    function tampilkanHasil() {
+      const depan = document.getElementById("namaDepan").value.trim();
+      const belakang = document.getElementById("namaBelakang").value.trim();
+      const nilaiAngka = parseFloat(document.getElementById("nilaiAngka").value);
+
+      if (!depan || !belakang || isNaN(nilaiAngka)) {
+        alert("Harap isi semua kolom dengan benar!");
+        return;
+      }
+
+      let nilaiHuruf = "";
+
+      if (nilaiAngka >= 85 && nilaiAngka <= 100) nilaiHuruf = "A";
+      else if (nilaiAngka >= 80 && nilaiAngka < 85) nilaiHuruf = "A-";
+      else if (nilaiAngka >= 75 && nilaiAngka < 80) nilaiHuruf = "B+";
+      else if (nilaiAngka >= 70 && nilaiAngka < 75) nilaiHuruf = "B";
+      else if (nilaiAngka >= 65 && nilaiAngka < 70) nilaiHuruf = "B-";
+      else if (nilaiAngka >= 60 && nilaiAngka < 65) nilaiHuruf = "C+";
+      else if (nilaiAngka >= 55 && nilaiAngka < 60) nilaiHuruf = "C";
+      else if (nilaiAngka >= 40 && nilaiAngka < 55) nilaiHuruf = "D";
+      else if (nilaiAngka >= 0 && nilaiAngka < 40) nilaiHuruf = "E";
+      else nilaiHuruf = "Nilai tidak valid";
+
+      console.log(`Nama Lengkap : ${depan} ${belakang}`);
+      console.log(`Nilai Angka  : ${nilaiAngka}`);
+      console.log(`Nilai Huruf  : ${nilaiHuruf}`);
+
+      document.getElementById("hasil").innerHTML = `
+        <strong>Nama Lengkap:</strong> ${depan} ${belakang}<br>
+        <strong>Nilai Angka:</strong> ${nilaiAngka}<br>
+        <strong>Nilai Huruf:</strong> ${nilaiHuruf}
+      `;
+    }
+  </script>
+</body>
+</html>
